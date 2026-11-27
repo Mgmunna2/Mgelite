@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG ELITE - Free Fire Esports Tournament</title>
+    <style>
+        :root {
+            --bg-dark: #07090f;
+            --card-bg: rgba(17, 22, 37, 0.9);
+            --fire-orange: #ff5500;
+            --fire-gold: #facc15;
+            --neon-cyan: #38bdf8;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #21100a 0%, #07090f 45%, #040508 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 110px;
+        }
+
+        /* Top Ticker */
+        .top-ticker {
+            background: linear-gradient(90deg, #991b1b, #ea580c, #991b1b);
+            color: #fef08a;
+            text-align: center;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+        }
+
+        /* Header */
+        header {
+            background: rgba(7, 9, 15, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 11px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1.5px solid rgba(255, 85, 0, 0.45);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+            gap: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff5500, #b91c1c);
+            border: 2px solid var(--fire-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 15px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 85, 0, 0.6);
+            flex-shrink: 0;
+        }
+
+        .brand-info h1 {
+            font-size: 16.5px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ffffff, #facc15);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .brand-info span {
+            font-size: 9px;
+            font-weight: 800;
+            color: #fb923c;
+            letter-spacing: 0.8px;
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid var(--neon-cyan);
+            color: #e0f2fe;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .menu-btn {
+            background: #1e293b;
+            color: var(--fire-gold);
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Nav Menu */
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #0f172a;
+            border-bottom: 2px solid var(--fire-orange);
+        }
+
+        .nav-menu.active { display: block; }
+
+        .nav-menu a {
+            display: block;
+            padding: 13px 20px;
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 32px 18px 40px 18px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 25%, rgba(255, 85, 0, 0.28), transparent 70%);
+            border-bottom: 1px solid rgba(255, 85, 0, 0.25);
+        }
+
+        .live-tag {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 span {
+            background: linear-gradient(90deg, #ff5500, #facc15);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 420px;
+            margin: 0 auto 20px auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff5500, #ea580c);
+            color: #ffffff;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 13.5px;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255, 85, 0, 0.55);
+            border: 1px solid var(--fire-gold);
+        }
+
+        /* Container */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Stage Banner Header */
+        .stage-banner {
+            margin: 32px 0 14px 0;
+            padding: 12px 15px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(255, 85, 0, 0.22), rgba(15, 23, 42, 0.9));
+            border-left: 5px solid var(--fire-orange);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stage-banner.final-ban {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.9));
+            border-left-color: var(--neon-cyan);
+        }
+
+        .stage-banner.grand-ban {
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.24), rgba(15, 23, 42, 0.9));
+            border-left-color: var(--fire-gold);
+        }
+
+        .stage-banner h3 {
+            font-size: 17px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .stage-banner span {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--fire-gold);
+        }
+
+        /* Tier Card */
+        .tier-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 85, 0, 0.32);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .tier-card.grand-tier {
+            border-color: rgba(250, 204, 21, 0.55);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.14);
+        }
+
+        .tier-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .tier-badge {
+            font-size: 11px;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(255, 85, 0, 0.2);
+            color: #fdba74;
+            border: 1px solid rgba(255, 85, 0, 0.5);
+        }
+
+        .grand-tier .tier-badge {
+            background: rgba(250, 204, 21, 0.22);
+            color: #fef08a;
+            border-color: var(--fire-gold);
+        }
+
+        .tier-slots-left {
+            font-size: 11px;
+            font-weight: 800;
+            color: #4ade80;
+        }
+
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(7, 9, 15, 0.8);
+            padding: 10px 8px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .t-box small {
+            display: block;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .t-box strong {
+            font-size: 14px;
+            color: var(--fire-gold);
+            font-weight: 900;
+        }
+
+        .btn-book-tier {
+            width: 100%;
+            background: linear-gradient(135deg, #ff5500, #ea580c);
+            color: #ffffff;
+            border: 1px solid rgba(250, 204, 21, 0.5);
+            padding: 9px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .grand-tier .btn-book-tier {
+            background: linear-gradient(135deg, #facc15, #eab308);
+            color: #090a0f;
+            font-weight: 900;
+        }
+
+        /* Registration Form */
+        .reg-box {
+            background: linear-gradient(145deg, #131829, #0b0e18);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            border: 1.5px solid var(--fire-gold);
+            box-shadow: 0 0 25px rgba(255, 85, 0, 0.25);
+        }
+
+        .reg-box h3 {
+            font-size: 18.5px;
+            font-weight: 900;
+            color: var(--fire-gold);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .reg-box p {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .form-group { margin-bottom: 12px; }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid rgba(255, 85, 0, 0.45);
+            border-radius: 11px;
+            font-size: 13.5px;
+            background: #07090f;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--fire-gold);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+        }
+
+        .btn-wa-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: #ffffff;
+            border: none;
+            padding: 13px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+            margin-top: 6px;
+        }
+
+        /* Footer */
+        footer {
+            background: #040508;
+            color: #94a3b8;
+            padding: 28px 16px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 85, 0, 0.35);
+        }
+
+        footer h3 {
+            color: var(--fire-gold);
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        /* Social Media Icons Column/Bar */
+        .social-links-bar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 18px 0;
+        }
+
+        .soc-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(56, 189, 248, 0.14);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(250, 204, 21, 0.5);
+            box-shadow: 0 0 12px rgba(255, 85, 0, 0.25);
+        }
+
+        .soc-icon:hover {
+            background: var(--fire-gold);
+            color: #07090f;
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+        }
+
+        .soc-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Side Floating Column: Call & Message above MG */
+        .float-bar {
+            position: fixed;
+            bottom: 18px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .side-col-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(12, 18, 34, 0.92);
+            padding: 8px 6px;
+            border-radius: 28px;
+            border: 1.5px solid rgba(250, 204, 21, 0.5);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .f-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+        }
+
+        .f-call {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            font-size: 19px;
+            box-shadow: none;
+        }
+
+        .f-msg {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            font-size: 18px;
+            box-shadow: none;
+        }
+
+        .f-mg {
+            background: linear-gradient(135deg, #ff5500, #1e3a8a);
+            border: 2.5px solid var(--fire-gold);
+            font-weight: 900;
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            color: #fef08a;
+            animation: glowMG 2s infinite;
+        }
+
+        @keyframes glowMG {
+            0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.6); }
+            50% { box-shadow: 0 0 24px rgba(255, 85, 0, 0.95); }
+        }
+
+        /* MG Bilingual Assistant Modal */
+        .mg-modal {
+            display: none;
+            position: fixed;
+            bottom: 85px;
+            right: 80px;
+            width: calc(100% - 96px);
+            max-width: 360px;
+            background: #0c1222;
+            border-radius: 20px;
+            border: 2px solid var(--fire-gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .mg-modal.active { display: flex; }
+
+        .mg-header {
+            background: linear-gradient(135deg, #1e293b, #7c2d12);
+            padding: 13px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+        }
+
+        .mg-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mg-logo-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff5500, #b91c1c);
+            border: 1.5px solid var(--fire-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            color: #fef08a;
+        }
+
+        .mg-title-wrap h4 {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--fire-gold);
+        }
+
+        .mg-title-wrap span {
+            font-size: 10px;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        .mg-close {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .mg-messages {
+            height: 265px;
+            padding: 13px;
+            overflow-y: auto;
+            background: #07090f;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .msg {
+            max-width: 88%;
+            padding: 9px 12px;
+            border-radius: 13px;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+
+        .msg-bot {
+            background: #172036;
+            color: #f8fafc;
+            align-self: flex-start;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+
+        .msg-user {
+            background: linear-gradient(135deg, #ff5500, #ea580c);
+            color: #ffffff;
+            align-self: flex-end;
+        }
+
+        .ai-action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .ai-call-btn {
+            flex: 1;
+            text-align: center;
+            background: #22c55e;
+            color: #052e16;
+            text-decoration: none;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 900;
+        }
+
+        .ai-sms-btn {
+            flex: 1;
+            text-align: center;
+            background: #38bdf8;
+            color: #082f49;
+            text-decoration: none;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 900;
+        }
+
+        .mg-chips {
+            padding: 8px 10px;
+            background: #0c1222;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chip {
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.5);
+            color: #fef08a;
+            padding: 4px 9px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mg-input-row {
+            display: flex;
+            padding: 9px;
+            background: #090d1a;
+            gap: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mg-input-row input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            background: #07090f;
+            color: #ffffff;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .mg-input-row button {
+            background: var(--fire-gold);
+            color: #07090f;
+            border: none;
+            padding: 0 14px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-ticker" id="topTicker">
+        🔥 MG ELITE ESPORTS • FREE FIRE TOURNAMENT • SEMI-FINAL, FINAL & GRAND FINAL 🔥
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <div class="brand-badge">MG</div>
+            <div class="brand-info">
+                <h1>MG ELITE FF</h1>
+                <span id="brandSub">OFFICIAL TOURNAMENT HUB</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="lang-btn" id="langBtn" onclick="toggleSiteLanguage()">हिंदी</button>
+               <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#semifinal" id="navSf" onclick="toggleMenu()">1. Semi-Final Slots</a>
+            <a href="#final" id="navFn" onclick="toggleMenu()">2. Final Slots</a>
+            <a href="#grandfinal" id="navGf" onclick="toggleMenu()">3. Grand Final Slots</a>
+            <a href="#register" id="navReg" onclick="toggleMenu()">Book Slot (WhatsApp)</a>
+            <a href="#contact" id="navAbout" onclick="toggleMenu()">About</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="live-tag" id="liveTag">● ALL SLOTS OPEN NOW</div>
+        <h2 id="heroTitle">DROP YOUR SQUAD & WIN <span>MEGA PRIZE!</span></h2>
+        <p id="heroDesc">Choose your Semi-Final, Final, or Grand Final slot, enter your Free Fire UID and ID Name, and confirm directly on WhatsApp.</p>
+        <a href="#register" class="hero-btn" id="heroBtn">BOOK SLOT NOW ➔</a>
+    </section>
+
+    <div class="container">
+
+        <!-- ================= 1. SEMI-FINAL SLOTS ================= -->
+        <div class="stage-banner" id="semifinal">
+            <h3 id="sfBannerTitle">⚡ 1. SEMI-FINAL SLOTS</h3>
+            <span id="sfBannerSub">TIER 1 • 2 • 3</span>
+        </div>
+
+        <!-- Semi-Final Tier 1: ₹20 -> ₹1000 -->
+        <div class="tier-card">
+            <div class="tier-top">
+                <span class="tier-badge sf-badge">SEMI-FINAL • ₹1,000 PRIZE</span>
+                <span class="tier-slots-left">● 24 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹20</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹1,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>07:00 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹1,000" onclick="bookSpecificSlot('Semi-Final', '₹20', '₹1,000')">Book ₹1,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- Semi-Final Tier 2: ₹40 -> ₹2000 -->
+        <div class="tier-card">
+            <div class="tier-top">
+                <span class="tier-badge sf-badge">SEMI-FINAL • ₹2,000 PRIZE</span>
+                <span class="tier-slots-left">● 18 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹40</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹2,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>08:00 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹2,000" onclick="bookSpecificSlot('Semi-Final', '₹40', '₹2,000')">Book ₹2,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- Semi-Final Tier 3: ₹80 -> ₹4000 -->
+        <div class="tier-card">
+            <div class="tier-top">
+                <span class="tier-badge sf-badge">SEMI-FINAL • ₹4,000 PRIZE</span>
+                <span class="tier-slots-left">● 12 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹80</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹4,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>09:00 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹4,000" onclick="bookSpecificSlot('Semi-Final', '₹80', '₹4,000')">Book ₹4,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- ================= 2. FINAL SLOTS ================= -->
+        <div class="stage-banner final-ban" id="final">
+            <h3 id="fnBannerTitle">🔥 2. FINAL SLOTS</h3>
+            <span id="fnBannerSub">MULTIPLIED SLOTS</span>
+        </div>
+
+        <!-- Final Tier 1: ₹40 -> ₹2000 -->
+        <div class="tier-card">
+            <div class="tier-top">
+                <span class="tier-badge fn-badge" style="color:#7dd3fc; border-color:#38bdf8;">FINAL • ₹2,000 PRIZE</span>
+                <span class="tier-slots-left">● 16 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹40</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹2,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>08:30 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹2,000" onclick="bookSpecificSlot('Final', '₹40', '₹2,000')">Book ₹2,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- Final Tier 2: ₹80 -> ₹4000 -->
+        <div class="tier-card">
+            <div class="tier-top">
+                <span class="tier-badge fn-badge" style="color:#7dd3fc; border-color:#38bdf8;">FINAL • ₹4,000 PRIZE</span>
+                <span class="tier-slots-left">● 10 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹80</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹4,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>09:30 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹4,000" onclick="bookSpecificSlot('Final', '₹80', '₹4,000')">Book ₹4,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- Final Tier 3: ₹160 -> ₹8000 -->
+        <div class="tier-card">
+            <div class="tier-top">
+                <span class="tier-badge fn-badge" style="color:#7dd3fc; border-color:#38bdf8;">FINAL • ₹8,000 PRIZE</span>
+                <span class="tier-slots-left">● 08 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹160</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹8,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>10:00 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹8,000" onclick="bookSpecificSlot('Final', '₹160', '₹8,000')">Book ₹8,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- ================= 3. GRAND FINAL SLOTS ================= -->
+        <div class="stage-banner grand-ban" id="grandfinal">
+            <h3 id="gfBannerTitle">👑 3. GRAND FINAL SLOTS</h3>
+            <span id="gfBannerSub">GRAND TIERS</span>
+        </div>
+
+        <!-- Grand Final Tier 1: ₹80 -> ₹4000 -->
+        <div class="tier-card grand-tier">
+            <div class="tier-top">
+                <span class="tier-badge gf-badge">👑 GRAND FINAL • ₹4,000 PRIZE</span>
+                <span class="tier-slots-left">● 12 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹80</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹4,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>09:00 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹4,000" onclick="bookSpecificSlot('Grand Final', '₹80', '₹4,000')">Book ₹4,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- Grand Final Tier 2: ₹160 -> ₹8000 -->
+        <div class="tier-card grand-tier">
+            <div class="tier-top">
+                <span class="tier-badge gf-badge">👑 GRAND FINAL • ₹8,000 PRIZE</span>
+                <span class="tier-slots-left">● 08 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹160</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹8,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>10:00 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹8,000" onclick="bookSpecificSlot('Grand Final', '₹160', '₹8,000')">Book ₹8,000 Prize Slot ➔</button>
+        </div>
+
+        <!-- Grand Final Tier 3: ₹320 -> ₹16000 -->
+        <div class="tier-card grand-tier">
+            <div class="tier-top">
+                <span class="tier-badge gf-badge">👑 GRAND FINAL • ₹16,000 PRIZE</span>
+                <span class="tier-slots-left">● 06 Slots Left</span>
+            </div>
+            <div class="tier-grid">
+                <div class="t-box">
+                    <small class="lbl-fee">SLOT FEE</small>
+                    <strong>₹320</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-prize">FULL PRIZE</small>
+                    <strong>₹16,000</strong>
+                </div>
+                <div class="t-box">
+                    <small class="lbl-time">TIME</small>
+                    <strong>10:30 PM</strong>
+                </div>
+            </div>
+            <button class="btn-book-tier book-btn-txt" data-prize="₹16,000" onclick="bookSpecificSlot('Grand Final', '₹320', '₹16,000')">Book ₹16,000 Prize Slot ➔</button>
+        </div>
+        <!-- ================= REGISTRATION FORM ================= -->
+        <div class="reg-box" id="register">
+            <h3 id="regTitle">🎮 TOURNAMENT SLOT BOOKING</h3>
+            <p id="regDesc">Enter your Free Fire UID, ID Name, and select your prize slot to book via WhatsApp</p>
+
+            <form onsubmit="submitTournamentBooking(event)">
+                <div class="form-group">
+                    <label id="lblUid">Free Fire UID</label>
+                    <input type="number" id="ffUid" placeholder="e.g. 1234567890" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblIgn">In-Game ID Name</label>
+                    <input type="text" id="ffName" placeholder="e.g. MG•MUNNA亗" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblStage">Select Tournament Stage</label>
+                    <select id="stageSelect" onchange="syncPrizeOptions()">
+                        <option value="Semi-Final">⚡ Semi-Final</option>
+                        <option value="Final">🔥 Final</option>
+                        <option value="Grand Final">👑 Grand Final</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblTier">Select Prize Slot</label>
+                    <select id="prizeTierSelect">
+                        <option value="Slot Fee: ₹20 | Full Prize: ₹1,000 (1000 Wala Slot)">Slot Fee: ₹20 | Full Prize: ₹1,000</option>
+                        <option value="Slot Fee: ₹40 | Full Prize: ₹2,000 (2000 Wala Slot)">Slot Fee: ₹40 | Full Prize: ₹2,000</option>
+                        <option value="Slot Fee: ₹80 | Full Prize: ₹4,000 (4000 Wala Slot)">Slot Fee: ₹80 | Full Prize: ₹4,000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblMode">Select Game Mode</label>
+                    <select id="modeSelect">
+                        <option value="Squad (4 Players)">Squad (4 Players)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-wa-submit" id="btnWaSubmit">BOOK SLOT ON WHATSAPP ↗</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Footer with Instagram, Facebook & Twitter -->
+    <footer id="contact">
+        <h3>🔥 MG ELITE ESPORTS 🔥</h3>
+        <p style="font-size:12px;" id="footSub">Free Fire Custom Rooms & Official Tournaments</p>
+
+        <div class="social-links-bar">
+            <a href="#" target="_blank" id="igLink" class="soc-icon" title="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" target="_blank" id="fbLink" class="soc-icon" title="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.5 0 9 1.5 9 4.615V8z"/></svg>
+            </a>
+            <a href="#" target="_blank" id="twLink" class="soc-icon" title="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+        </div>
+
+        <p style="font-size:11px; margin-top:8px;">© 2026 MG Elite Gaming. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Side Floating Column: Call & Message above MG -->
+    <div class="float-bar">
+        <div class="side-col-box">
+            <a href="tel:917979718754" class="f-btn f-call" title="Call">📞</a>
+            <a href="sms:917979718754?body=Hello%20MG%20Elite%2C%20I%20need%20help." class="f-btn f-msg" title="Message">✉️</a>
+        </div>
+        <button onclick="toggleMG()" class="f-btn f-mg" title="MG Assistant">MG</button>
+    </div>
+
+    <!-- MG Bilingual Assistant Modal (Hindi + English) -->
+    <div class="mg-modal" id="mgModal">
+        <div class="mg-header">
+            <div class="mg-title-wrap">
+                <div class="mg-logo-circle">MG</div>
+                <div>
+                    <h4>MG Assistant</h4>
+                    <span>English & Hindi Support</span>
+                </div>
+            </div>
+            <button class="mg-close" onclick="toggleMG()">✕</button>
+        </div>
+
+        <div class="mg-messages" id="mgMessages">
+            <div class="msg msg-bot">
+                Hello! 👋 I am <strong>MG Assistant</strong>. Ask me anything in <strong>English</strong> or <strong>Hindi</strong> about tournament slots, help number, or Website & APK creation.
+            </div>
+        </div>
+
+        <div class="mg-chips" id="mgChips">
+            <button class="chip" onclick="askMG('Tournament slots')">🎮 Slots</button>
+            <button class="chip" onclick="askMG('Help number')">📞 Help Number</button>
+            <button class="chip" onclick="askMG('Website and APK price')">💻 Website & APK</button>
+            <button class="chip" onclick="askMG('About website')">ℹ️ About</button>
+        </div>
+
+        <div class="mg-input-row">
+            <input type="text" id="mgInput" placeholder="Type in English or Hindi..." onkeypress="if(event.key==='Enter') sendMGMessage()">
+            <button onclick="sendMGMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const WA_TARGET = "917979718754";
+        const PHONE_RAW = "917979718754";
+
+        // यहाँ अपना Instagram, Facebook और Twitter लिंक डाल दें
+        const SOCIAL_LINKS = {
+            instagram: "https://instagram.com",
+            facebook: "https://facebook.com",
+            twitter: "https://x.com"
+        };
+
+        let isHindiSite = false;
+
+        const stageTiers = {
+            "Semi-Final": [
+                { fee: "₹20", prize: "₹1,000" },
+                { fee: "₹40", prize: "₹2,000" },
+                { fee: "₹80", prize: "₹4,000" }
+            ],
+            "Final": [
+                { fee: "₹40", prize: "₹2,000" },
+                { fee: "₹80", prize: "₹4,000" },
+                { fee: "₹160", prize: "₹8,000" }
+            ],
+            "Grand Final": [
+                { fee: "₹80", prize: "₹4,000" },
+                { fee: "₹160", prize: "₹8,000" },
+                { fee: "₹320", prize: "₹16,000" }
+            ]
+        };
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('igLink').href = SOCIAL_LINKS.instagram;
+            document.getElementById('fbLink').href = SOCIAL_LINKS.facebook;
+            document.getElementById('twLink').href = SOCIAL_LINKS.twitter;
+            syncPrizeOptions();
+        });
+
+        function toggleSiteLanguage() {
+            isHindiSite = !isHindiSite;
+            const langBtn = document.getElementById('langBtn');
+
+            if (isHindiSite) {
+                langBtn.innerText = "English";
+                document.getElementById('topTicker').innerText = "🔥 MG ELITE ESPORTS • FREE FIRE TOURNAMENT • SEMI-FINAL, FINAL & GRAND FINAL 🔥";
+                document.getElementById('brandSub').innerText = "ऑफिशियल टूर्नामेंट हब";
+                document.getElementById('navSf').innerText = "1. सेमी-फाइनल स्लॉट्स";
+                document.getElementById('navFn').innerText = "2. फाइनल स्लॉट्स";
+                document.getElementById('navGf').innerText = "3. ग्रैंड फाइनल स्लॉट्स";
+                document.getElementById('navReg').innerText = "स्लॉट बुक करें (WhatsApp)";
+                document.getElementById('navAbout').innerText = "जानकारी";
+
+                document.getElementById('liveTag').innerText = "● सभी स्लॉट्स खुले हैं";
+                document.getElementById('heroTitle').innerHTML = "अपनी स्क्वाड उतारो और जीतो <span>MEGA PRIZE!</span>";
+                document.getElementById('heroDesc').innerText = "Semi-Final, Final या Grand Final में से अपना स्लॉट चुनें, Free Fire UID और ID Name भरें और सीधे WhatsApp पर कन्फर्म करें।";
+                document.getElementById('heroBtn').innerText = "अभी स्लॉट बुक करें ➔";
+
+                document.getElementById('sfBannerTitle').innerText = "⚡ 1. सेमी-फाइनल स्लॉट्स";
+                document.getElementById('fnBannerTitle').innerText = "🔥 2. फाइनल स्लॉट्स";
+                document.getElementById('gfBannerTitle').innerText = "👑 3. ग्रैंड फाइनल स्लॉट्स";
+
+                document.querySelectorAll('.lbl-fee').forEach(e => e.innerText = "स्लॉट फीस");
+                document.querySelectorAll('.lbl-prize').forEach(e => e.innerText = "फुल प्राइज");
+                document.querySelectorAll('.lbl-time').forEach(e => e.innerText = "समय");
+
+                document.querySelectorAll('.sf-badge').forEach(e => {
+                    const p = e.closest('.tier-card').querySelector('.book-btn-txt').getAttribute('data-prize');
+                    e.innerText = `सेमी-फाइनल • ${p} प्राइज`;
+                });
+                document.querySelectorAll('.fn-badge').forEach(e => {
+                    const p = e.closest('.tier-card').querySelector('.book-btn-txt').getAttribute('data-prize');
+                    e.innerText = `फाइनल • ${p} प्राइज`;
+                });
+                document.querySelectorAll('.gf-badge').forEach(e => {
+                    const p = e.closest('.tier-card').querySelector('.book-btn-txt').getAttribute('data-prize');
+                    e.innerText = `👑 ग्रैंड फाइनल • ${p} प्राइज`;
+                });
+
+                document.querySelectorAll('.book-btn-txt').forEach(btn => {
+                    const p = btn.getAttribute('data-prize');
+                    btn.innerText = `${p} प्राइज स्लॉट बुक करें ➔`;
+                });
+
+                document.getElementById('regTitle').innerText = "🎮 टूर्नामेंट स्लॉट बुकिंग";
+                document.getElementById('regDesc').innerText = "अपनी Free Fire UID, ID Name और स्लॉट चुनकर WhatsApp पर भेजें";
+                document.getElementById('lblUid').innerText = "Free Fire UID (गेम यूआईडी)";
+                document.getElementById('lblIgn').innerText = "In-Game ID Name (गेम में नाम)";
+                document.getElementById('lblStage').innerText = "टूर्नामेंट स्टेज चुनें";
+                document.getElementById('lblTier').innerText = "प्राइज स्लॉट चुनें";
+                document.getElementById('lblMode').innerText = "गेम मोड चुनें";
+                document.getElementById('btnWaSubmit').innerText = "WHATSAPP पर स्लॉट बुक करें ↗";
+                document.getElementById('footSub').innerText = "Free Fire कस्टम रूम्स और ऑफिशियल टूर्नामेंट्स";
+            } else {
+                langBtn.innerText = "हिंदी";
+                document.getElementById('topTicker').innerText = "🔥 MG ELITE ESPORTS • FREE FIRE TOURNAMENT • SEMI-FINAL, FINAL & GRAND FINAL 🔥";
+                document.getElementById('brandSub').innerText = "OFFICIAL TOURNAMENT HUB";
+                document.getElementById('navSf').innerText = "1. Semi-Final Slots";
+                document.getElementById('navFn').innerText = "2. Final Slots";
+                document.getElementById('navGf').innerText = "3. Grand Final Slots";
+                document.getElementById('navReg').innerText = "Book Slot (WhatsApp)";
+                document.getElementById('navAbout').innerText = "About";
+
+                document.getElementById('liveTag').innerText = "● ALL SLOTS OPEN NOW";
+                document.getElementById('heroTitle').innerHTML = "DROP YOUR SQUAD & WIN <span>MEGA PRIZE!</span>";
+                document.getElementById('heroDesc').innerText = "Choose your Semi-Final, Final, or Grand Final slot, enter your Free Fire UID and ID Name, and confirm directly on WhatsApp.";
+                document.getElementById('heroBtn').innerText = "BOOK SLOT NOW ➔";
+
+                document.getElementById('sfBannerTitle').innerText = "⚡ 1. SEMI-FINAL SLOTS";
+                document.getElementById('fnBannerTitle').innerText = "🔥 2. FINAL SLOTS";
+                document.getElementById('gfBannerTitle').innerText = "👑 3. GRAND FINAL SLOTS";
+
+                document.querySelectorAll('.lbl-fee').forEach(e => e.innerText = "SLOT FEE");
+                document.querySelectorAll('.lbl-prize').forEach(e => e.innerText = "FULL PRIZE");
+                document.querySelectorAll('.lbl-time').forEach(e => e.innerText = "TIME");
+
+                document.querySelectorAll('.sf-badge').forEach(e => {
+                    const p = e.closest('.tier-card').querySelector('.book-btn-txt').getAttribute('data-prize');
+                    e.innerText = `SEMI-FINAL • ${p} PRIZE`;
+                });
+                document.querySelectorAll('.fn-badge').forEach(e => {
+                    const p = e.closest('.tier-card').querySelector('.book-btn-txt').getAttribute('data-prize');
+                    e.innerText = `FINAL • ${p} PRIZE`;
+                });
+                document.querySelectorAll('.gf-badge').forEach(e => {
+                    const p = e.closest('.tier-card').querySelector('.book-btn-txt').getAttribute('data-prize');
+                    e.innerText = `👑 GRAND FINAL • ${p} PRIZE`;
+                });
+
+                document.querySelectorAll('.book-btn-txt').forEach(btn => {
+                    const p = btn.getAttribute('data-prize');
+                    btn.innerText = `Book ${p} Prize Slot ➔`;
+                });
+
+                document.getElementById('regTitle').innerText = "🎮 TOURNAMENT SLOT BOOKING";
+                document.getElementById('regDesc').innerText = "Enter your Free Fire UID, ID Name, and select your prize slot to book via WhatsApp";
+                document.getElementById('lblUid').innerText = "Free Fire UID";
+                document.getElementById('lblIgn').innerText = "In-Game ID Name";
+                document.getElementById('lblStage').innerText = "Select Tournament Stage";
+                document.getElementById('lblTier').innerText = "Select Prize Slot";
+                document.getElementById('lblMode').innerText = "Select Game Mode";
+                document.getElementById('btnWaSubmit').innerText = "BOOK SLOT ON WHATSAPP ↗";
+                document.getElementById('footSub').innerText = "Free Fire Custom Rooms & Official Tournaments";
+            }
+            syncPrizeOptions();
+        }
+
+        function syncPrizeOptions() {
+            const stage = document.getElementById('stageSelect').value;
+            const prizeSelect = document.getElementById('prizeTierSelect');
+            prizeSelect.innerHTML = '';
+
+            const list = stageTiers[stage] || stageTiers["Semi-Final"];
+            list.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = `Slot Fee: ${item.fee} | Full Prize: ${item.prize} (${item.prize} Wala Slot)`;
+                opt.innerText = isHindiSite
+                    ? `फीस: ${item.fee} | फुल प्राइज: ${item.prize} (${item.prize} वाला स्लॉट)`
+                    : `Slot Fee: ${item.fee} | Full Prize: ${item.prize}`;
+                prizeSelect.appendChild(opt);
+            });
+        }
+      function bookSpecificSlot(stageName, entryVal, prizeVal) {
+            const stageSelect = document.getElementById('stageSelect');
+            stageSelect.value = stageName;
+            syncPrizeOptions();
+
+            const targetVal = `Slot Fee: ${entryVal} | Full Prize: ${prizeVal} (${prizeVal} Wala Slot)`;
+            document.getElementById('prizeTierSelect').value = targetVal;
+            document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitTournamentBooking(e) {
+            e.preventDefault();
+            const uid = document.getElementById('ffUid').value.trim();
+            const ign = document.getElementById('ffName').value.trim();
+            const stage = document.getElementById('stageSelect').value;
+            const prizeTier = document.getElementById('prizeTierSelect').value;
+            const mode = document.getElementById('modeSelect').value;
+
+            const waText = `*🔥 MG ELITE FREE FIRE SLOT BOOKING 🔥*%0A%0A` +
+                           `*Free Fire UID:* ${uid}%0A` +
+                           `*ID Name (IGN):* ${ign}%0A` +
+                           `*Stage:* ${stage}%0A` +
+                           `*Booked Slot:* ${prizeTier}%0A` +
+                           `*Mode:* ${mode}`;
+
+            window.open(`https://wa.me/${WA_TARGET}?text=${waText}`, '_blank');
+        }
+
+        function toggleMG() {
+            document.getElementById('mgModal').classList.toggle('active');
+        }
+
+        function askMG(text) {
+            document.getElementById('mgInput').value = text;
+            sendMGMessage();
+        }
+
+        function sendMGMessage() {
+            const input = document.getElementById('mgInput');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            const box = document.getElementById('mgMessages');
+            const uDiv = document.createElement('div');
+            uDiv.className = 'msg msg-user';
+            uDiv.innerText = userText;
+            box.appendChild(uDiv);
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+
+            setTimeout(() => {
+                const reply = getMGReply(userText);
+                const bDiv = document.createElement('div');
+                bDiv.className = 'msg msg-bot';
+                bDiv.innerHTML = reply;
+                box.appendChild(bDiv);
+                box.scrollTop = box.scrollHeight;
+            }, 300);
+        }
+
+        function isHindiInput(str) {
+            return /[\u0900-\u097F]/.test(str) || /\b(kya|hai|ka|ki|ke|aur|banao|banwana|number|slat|slot|website|batao|hindi|call|sms)\b/i.test(str);
+        }
+
+        function buildCallSmsButtons(smsBody) {
+            const encodedSms = encodeURIComponent(smsBody);
+            return `<div class="ai-action-row">` +
+                   `<a href="tel:${PHONE_RAW}" class="ai-call-btn">📞 Call</a>` +
+                   `<a href="sms:${PHONE_RAW}?body=${encodedSms}" class="ai-sms-btn">✉️ SMS</a>` +
+                   `</div>`;
+        }
+
+        function getMGReply(rawQ) {
+            const q = rawQ.toLowerCase();
+            const hindi = isHindiInput(rawQ);
+
+            if (q.includes('apk') || q.includes('website') || q.includes('वेबसाइट') || q.includes('बनवाना') || q.includes('बनाना') || q.includes('price')) {
+                if (hindi) {
+                    return `💻 <strong>वेबसाइट और APK बनवाने की जानकारी:</strong><br>` +
+                           `• वेबसाइट बनाने की कीमत: <strong>₹1,999</strong> से शुरू।<br>` +
+                           `• Android APK और कस्टम वेबसाइट भी बनवाई जा सकती है।<br>` +
+                           `• संपर्क नंबर: <strong>${PHONE_RAW}</strong>` +
+                           buildCallSmsButtons("Hello, I want to make a Website / APK (Starting Price ₹1999).");
+                } else {
+                    return `💻 <strong>Website & APK Creation:</strong><br>` +
+                           `• Website development starts at <strong>₹1,999</strong>.<br>` +
+                           `• Custom Website & Android APK options are available.<br>` +
+                           `• Help / Contact Number: <strong>${PHONE_RAW}</strong>` +
+                           buildCallSmsButtons("Hello, I want to make a Website / APK (Starting Price 1999).");
+                }
+            } else if (q.includes('help') || q.includes('number') || q.includes('नंबर') || q.includes('contact') || q.includes('call') || q.includes('sms')) {
+                if (hindi) {
+                    return `📞 <strong>हेल्प और संपर्क नंबर:</strong><br>` +
+                           `संपर्क के लिए नंबर है: <strong>${PHONE_RAW}</strong>` +
+                           buildCallSmsButtons("Hello, I need help regarding MG Elite FF.");
+                } else {
+                    return `📞 <strong>Help & Contact Number:</strong><br>` +
+                           `Reach out at: <strong>${PHONE_RAW}</strong>` +
+                           buildCallSmsButtons("Hello, I need help regarding MG Elite FF.");
+                }
+            } else if (q.includes('slot') || q.includes('स्लॉट') || q.includes('prize') || q.includes('semi') || q.includes('final') || q.includes('grand')) {
+                if (hindi) {
+                    return `🎮 <strong>टूर्नामेंट स्लॉट्स (Squad - 4 Players):</strong><br>` +
+                           `• <strong>Semi-Final:</strong> ₹20 (₹1,000), ₹40 (₹2,000), ₹80 (₹4,000)<br>` +
+                           `• <strong>Final:</strong> ₹40 (₹2,000), ₹80 (₹4,000), ₹160 (₹8,000)<br>` +
+                           `• <strong>Grand Final:</strong> ₹80 (₹4,000), ₹160 (₹8,000), ₹320 (₹16,000)<br>` +
+                           `ऊपर से स्लॉट चुनकर अपनी UID और ID Name के साथ WhatsApp पर बुक करें।`;
+                } else {
+                    return `🎮 <strong>Tournament Slots (Squad - 4 Players):</strong><br>` +
+                           `• <strong>Semi-Final:</strong> ₹20 (₹1,000), ₹40 (₹2,000), ₹80 (₹4,000)<br>` +
+                           `• <strong>Final:</strong> ₹40 (₹2,000), ₹80 (₹4,000), ₹160 (₹8,000)<br>` +
+                           `• <strong>Grand Final:</strong> ₹80 (₹4,000), ₹160 (₹8,000), ₹320 (₹16,000)<br>` +
+                           `Pick a slot above, enter your UID & ID Name, and book via WhatsApp.`;
+                }
+            } else {
+                if (hindi) {
+                    return `मैं <strong>MG Assistant</strong> हूँ! आप स्लॉट्स, हेल्प नंबर, या ₹1,999 से शुरू होने वाली वेबसाइट/APK बनवाने के बारे में पूछ सकते हैं।`;
+                } else {
+                    return `I am <strong>MG Assistant</strong>! Ask about tournament slots, help contact number, or Website & APK creation starting at ₹1,999.`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
